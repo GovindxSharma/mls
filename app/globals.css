@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  /* Premium Brand Palette */
+  --primary: #0b2d5e;
+  --primary-light: #1e4a8a;
+  --secondary: #c59d5f;
+  --accent: #e2b16b;
+
+  /* Neutrals */
+  --card: #ffffff;
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  /* UI Effects */
+  --glass: rgba(255, 255, 255, 0.7);
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+/* DARK MODE PREMIUM */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #05070a;
+    --foreground: #f1f5f9;
+
+    --primary: #1e4a8a;
+    --primary-light: #2563eb;
+
+    --card: #0f172a;
+    --muted: #94a3b8;
+    --border: #1e293b;
+
+    --glass: rgba(15, 23, 42, 0.8);
   }
+}
+
+/* GLOBAL STYLES */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Premium Containers */
+.premium-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Glass Effect */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Buttons */
+.btn-primary {
+  @apply bg-[var(--primary)] text-white px-5 py-2.5 rounded-lg transition;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+}
+
+.btn-secondary {
+  @apply bg-[var(--secondary)] text-white px-5 py-2.5 rounded-lg transition;
+}
+
+.btn-outline {
+  @apply border border-[var(--border)] px-5 py-2.5 rounded-lg transition;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+/* Smooth transitions */
+* {
+  transition: background 0.2s ease, color 0.2s ease;
 }
